@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+// Cargar todos los artículos de blog
+const posts = await Astro.glob('../content/blog/*.md');
+// Ordenar por fecha descendente si se define pubDate
+posts.sort((a, b) => {
+  const dateA = new Date(a.frontmatter.pubDate || 0);
+  const dateB = new Date(b.frontmatter.pubDate || 0);
+  return dateB - dateA;
+});
+---
+<BaseLayout title="TechScopeLab – Comparativas y guías de compra de gadgets tecnológicos" description="Blog profesional de comparativas y guías de compra de gadgets tecnológicos. Descubre lo último en docking stations, NAS, mini PCs, domótica y home office para 2026.">
+  <section class="hero" style="background-image: url('/assets/images/hero.png');">
+    <h1>TechScopeLab – Comparativas y guías de compra de gadgets tecnológicos</h1>
+    <p>Bienvenido a TechScopeLab, tu laboratorio de referencia para comparar y analizar los mejores gadgets del mercado. Nuestro objetivo es ayudarte a elegir la estación de acoplamiento perfecta, el NAS ideal para tu hogar u oficina, un mini PC potente y silencioso, soluciones de domótica para un hogar inteligente y consejos para crear un espacio de trabajo productivo en casa.</p>
+  </section>
+  <section>
+    <div class="categories">
+      <div class="category-card">
+        <a href="/docking-stations/">
+          <img src="/assets/images/docking-station.png" alt="Ilustración de una docking station USB-C" />
+          <h3>Docking Stations</h3>
+          <p>Explora análisis y comparativas de estaciones de acoplamiento USB‑C y Thunderbolt.</p>
+        </a>
+      </div>
+      <div class="category-card">
+        <a href="/nas-storage/">
+          <img src="/assets/images/nas-storage.png" alt="Ilustración de un NAS con discos duros" />
+          <h3>NAS</h3>
+          <p>Conoce cómo elegir el mejor almacenamiento en red para tu hogar u oficina.</p>
+        </a>
+      </div>
+      <div class="category-card">
+        <a href="/mini-pc/">
+          <img src="/assets/images/mini-pc.png" alt="Ilustración de un mini PC" />
+          <h3>Mini PCs</h3>
+          <p>Guías y recomendaciones sobre ordenadores de tamaño reducido y alto rendimiento.</p>
+        </a>
+      </div>
+      <div class="category-card">
+        <a href="/smart-home/">
+          <img src="/assets/images/smart-home.png" alt="Ilustración de casa domótica con dispositivos conectados" />
+          <h3>Smart Home</h3>
+          <p>Todo sobre domótica, hogares conectados y dispositivos inteligentes.</p>
+        </a>
+      </div>
+      <div class="category-card">
+        <a href="/home-office/">
+          <img src="/assets/images/home-office.png" alt="Ilustración de un espacio de trabajo en casa" />
+          <h3>Home Office</h3>
+          <p>Consejos para crear un espacio de trabajo cómodo, ergonómico y productivo.</p>
+        </a>
+      </div>
+      <div class="category-card">
+        <a href="/guides/">
+          <img src="/assets/images/guides.png" alt="Ilustración de un libro de guías de compra" />
+          <h3>Guías</h3>
+          <p>Tutoriales y guías de compra para que tomes decisiones informadas.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="blog-grid">
+      {posts.map(post => (
+        <ArticleCard post={post} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

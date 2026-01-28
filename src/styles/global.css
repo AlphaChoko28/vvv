@@ -1,0 +1,340 @@
+/* Global styles for TechScopeLab Astro version */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* Light theme defaults */
+:root {
+  --color-bg: #ffffff;
+  --color-card: #f1f5f9;
+  --color-text: #0f172a;
+  --color-accent: #1e40af;
+  --color-primary: #0f172a;
+  --color-secondary: #1e293b;
+  --border-radius: 8px;
+}
+
+/* Dark theme overrides using data attribute */
+[data-theme="dark"] {
+  --color-bg: #0f172a;
+  --color-card: #1e293b;
+  --color-text: #f1f5f9;
+  --color-accent: #93c5fd;
+  --color-primary: #f1f5f9;
+  --color-secondary: #cbd5e1;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+header {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  padding: 20px;
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+}
+
+header nav a {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  color: var(--color-text);
+  text-align: center;
+  padding: 100px 20px 80px;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Category grid */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.category-card {
+  background-color: var(--color-card);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+}
+
+.category-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.category-card h3 {
+  font-size: 1.2rem;
+  margin: 16px;
+  color: var(--color-primary);
+}
+
+.category-card p {
+  font-size: 0.9rem;
+  margin: 0 16px 16px;
+  color: var(--color-secondary);
+}
+
+/* Blog grid */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+}
+
+.post-card {
+  background-color: var(--color-card);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+}
+
+.post-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.post-card h3 {
+  font-size: 1.2rem;
+  margin: 16px;
+  color: var(--color-primary);
+}
+
+.post-card p {
+  font-size: 0.9rem;
+  margin: 0 16px 16px;
+  color: var(--color-secondary);
+}
+
+/* Layouts for pages with sidebar */
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.sidebar {
+  background-color: var(--color-card);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar h3 {
+  margin-top: 0;
+  color: var(--color-primary);
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li {
+  margin-bottom: 10px;
+}
+
+.sidebar ul li a {
+  color: var(--color-primary);
+  font-size: 0.9rem;
+}
+
+/* Article content */
+article h1 {
+  font-size: 2rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--color-primary);
+}
+
+article h2 {
+  font-size: 1.5rem;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  color: var(--color-primary);
+}
+
+article h3 {
+  font-size: 1.2rem;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  color: var(--color-primary);
+}
+
+article p {
+  margin-bottom: 16px;
+  color: var(--color-secondary);
+}
+
+article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+article table th,
+article table td {
+  border: 1px solid #e5e7eb;
+  padding: 10px;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+article table th {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+article table tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Call to action button */
+.cta {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  padding: 12px 24px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  margin-top: 20px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.cta:hover {
+  background-color: #1d4ed8;
+}
+
+/* Footer */
+footer {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  padding: 40px 20px;
+  margin-top: 40px;
+}
+
+footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+footer .column {
+  flex: 1 1 200px;
+  min-width: 200px;
+}
+
+footer h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer ul li {
+  margin-bottom: 8px;
+}
+
+footer a {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+  }
+  header .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+}

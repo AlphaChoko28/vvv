@@ -1,63 +1,74 @@
-# TechScopeLab
+# TechScopeLab (versión Astro)
 
-**TechScopeLab** es un blog estático de comparativas y guías de compra de gadgets tecnológicos. Está diseñado con HTML, CSS moderno y una estructura de carpetas limpia para que pueda desplegarse fácilmente en cualquier plataforma de hosting estático como Vercel, Netlify o GitHub Pages.
+Esta versión de **TechScopeLab** utiliza el framework [Astro](https://astro.build/) para facilitar la publicación de artículos y la gestión de contenido en formato Markdown. Incluye un sistema de modo claro/oscuro accesible, un diseño minimalista y moderno y componentes reutilizables para que puedas extender el proyecto fácilmente.
 
 ## Estructura
 
 ```
-techscopelab/
-├── index.html
-├── docking-stations/index.html
-├── nas-storage/index.html
-├── mini-pc/index.html
-├── smart-home/index.html
-├── home-office/index.html
-├── guides/index.html
-├── blog/mejores-docking-stations-usb-c-2026.html
-├── assets/
-│   ├── css/style.css
-│   └── images/
-├── sitemap.xml
-├── robots.txt
+techscopelab_astro/
+├── package.json          # Dependencias y scripts
+├── astro.config.mjs      # Configuración de Astro
+├── public/               # Archivos estáticos (imágenes, sitemap, robots)
+│   ├── assets/images/
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── styles/global.css     # Variables CSS y estilos globales con modo claro/oscuro
+│   ├── layouts/BaseLayout.astro
+│   ├── components/           # Componentes como Navigation, Footer, ThemeToggle, ArticleCard
+│   ├── pages/                # Rutas del sitio (index.astro, categorías, etc.)
+│   └── content/
+│       └── blog/             # Artículos en formato Markdown con frontmatter
+│           └── mejores-docking-stations-usb-c-2026.md
 └── README.md
 ```
 
-Todos los archivos son estáticos y no requieren un servidor backend. El sitio utiliza sólo HTML y CSS, lo que permite desplegarlo en cualquier servicio de hosting estático de manera sencilla.
+Los artículos del blog viven en `src/content/blog/` como archivos Markdown. Cada archivo incluye metadatos en un bloque YAML (`frontmatter`) con campos como `title`, `description`, `pubDate`, `categories`, `image` y `slug`. Astro genera automáticamente la URL a partir del nombre del archivo o del campo `slug`.
 
-## Despliegue en Vercel
+## Instalación y ejecución
 
-1. Crea una cuenta en [Vercel](https://vercel.com/).
-2. Instala la [CLI de Vercel](https://vercel.com/docs/cli) opcionalmente o usa la interfaz web.
-3. Clona este repositorio en tu máquina local o súbelo a un repositorio de Git (GitHub, GitLab, etc.).
-4. En Vercel, pulsa en **New Project** y selecciona el repositorio que contiene la carpeta `techscopelab`.
-5. Vercel detectará que es un proyecto estático. Asegúrate de que el **Output Directory** esté establecido en `techscopelab` si subes el código con una carpeta superior, o deja vacío si los archivos están en la raíz del repositorio.
-6. Haz clic en **Deploy**. En pocos segundos tendrás una URL generada por Vercel donde se servirá tu blog.
+1. Instala las dependencias ejecutando `npm install` en la raíz del proyecto.
+2. Para desarrollar en local, usa `npm run dev` y abre la URL indicada por Astro (normalmente `http://localhost:4321`).
+3. Para generar el sitio estático listo para producción, ejecuta `npm run build`. El resultado se almacenará en el directorio `dist/`, que puedes subir a cualquier hosting estático.
+4. Para previsualizar el sitio generado, ejecuta `npm run preview` después de la build.
 
-## Despliegue en Netlify
+## Añadir nuevos artículos
 
-1. Crea una cuenta en [Netlify](https://netlify.com/) si no la tienes.
-2. Sube el contenido de `techscopelab` a un repositorio en GitHub, GitLab o Bitbucket.
-3. En Netlify, selecciona **Add new site** → **Import an existing project**.
-4. Conecta tu repositorio y selecciona la rama donde se encuentre la carpeta `techscopelab`.
-5. En **Build command** deja el campo en blanco (no hay procesos de build) y en **Publish directory** escribe `techscopelab` si el repositorio contiene una carpeta superior; si los archivos están en la raíz, pon `./`.
-6. Haz clic en **Deploy site**. Netlify generará una URL pública y podrás asignar un dominio personalizado si lo deseas.
+Para crear una nueva entrada de blog:
 
-## Despliegue en GitHub Pages
+1. Crea un archivo `.md` en `src/content/blog/` con un nombre descriptivo (por ejemplo, `mi-nuevo-articulo.md`).
+2. Al comienzo del archivo, incluye un bloque YAML con al menos los siguientes campos:
 
-1. Crea un nuevo repositorio en GitHub y sube los archivos del directorio `techscopelab` a la raíz del repositorio.
-2. En la configuración del repositorio (Settings) ve a la sección **Pages**.
-3. En **Source**, elige la rama (generalmente `main` o `master`) y la carpeta `/` (root) como directorio de publicación.
-4. Guarda la configuración. GitHub generará una URL del tipo `https://tuusuario.github.io/nombre-repo/` donde se servirá el sitio estático.
-5. Si prefieres publicar sólo el contenido de la carpeta `techscopelab`, puedes mover sus archivos a la raíz del repositorio o configurar GitHub Pages para servir desde una carpeta `/docs` y renombrar `techscopelab` a `docs`.
+   ```
+   ---
+   title: "Título del artículo"
+   description: "Breve descripción para SEO y listados"
+   pubDate: "2026-01-28"
+   slug: "mi-nuevo-articulo"        # opcional; se deduce del nombre del archivo si se omite
+   categories:
+     - categoria-principal
+   image: "/assets/images/imagen-ejemplo.png"  # opcional
+   alt: "Texto alternativo de la imagen"        # opcional
+   ---
+   ```
 
-## Dominio personalizado
+3. Añade el contenido del artículo en formato Markdown (encabezados `#`, `##`, listas, tablas, etc.). Astro se encargará de convertirlo a HTML.
+4. Si defines una nueva categoría en `categories`, crea una página en `src/pages/` con el mismo nombre que filtre los artículos por esa categoría. Puedes usar las páginas de ejemplo como plantilla.
+5. Ejecuta `npm run dev` o `npm run build` para ver los cambios.
 
-Todos los servicios mencionados permiten configurar un dominio propio. Para ello deberás apuntar tu dominio a los registros DNS que te proporcione el servicio de hosting y seguir sus instrucciones específicas.
+## Modo claro/oscuro
 
-## Personalización
+El sitio utiliza variables CSS y un pequeño script para alternar entre modo claro y oscuro. El componente `ThemeToggle.astro` coloca un botón (icono de sol/luna) en la barra de navegación. Al hacer clic, cambia el atributo `data-theme` en el elemento `html` y guarda la preferencia en `localStorage`. También se detecta la preferencia de tema del sistema operativo al cargar la página. Puedes ajustar los colores en `src/styles/global.css`.
 
-El diseño utiliza CSS moderno con variables y puede personalizarse fácilmente. Puedes cambiar los colores en `assets/css/style.css` o añadir nuevas páginas siguiendo la estructura existente. Las imágenes de ejemplo se encuentran en `assets/images/` y pueden sustituirse por fotografías reales respetando los tamaños y nombres de archivo.
+## Deployment
+
+El proyecto se puede desplegar en plataformas como Vercel, Netlify o GitHub Pages siguiendo estos pasos generales:
+
+- **Vercel / Netlify:** conecta el repositorio, instala dependencias y configura el comando de build (`npm run build`) y el directorio de salida (`dist`).
+- **GitHub Pages:** usa la acción oficial de GitHub para Astro o copia el contenido de `dist/` a la rama `gh-pages` tras ejecutar `npm run build`.
+
+Consulta la documentación oficial de Astro y de tu proveedor de hosting para detalles específicos.
 
 ## Licencia
 
-Este proyecto se entrega como un ejemplo educativo. Puedes modificarlo y usarlo para tus propios proyectos personales o comerciales sin restricciones.
+Puedes modificar y usar este proyecto para fines personales o comerciales. No se incluyen dependencias pesadas y se ha diseñado para un despliegue rápido y mantenimiento sencillo.

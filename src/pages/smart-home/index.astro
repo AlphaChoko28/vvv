@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+// Cargar artículos de blog y filtrarlos por categoría smart-home
+const posts = (await Astro.glob('../../content/blog/*.md')).filter(p => {
+  return p.frontmatter.categories && p.frontmatter.categories.includes('smart-home');
+});
+---
+<BaseLayout title="Smart Home – Domótica y hogar inteligente | TechScopeLab" description="Guías y consejos sobre domótica y hogares inteligentes. Aprende cómo controlar iluminación, climatización y seguridad desde tu móvil, reducir tu consumo energético y disfrutar de una casa más segura.">
+  <div class="content-wrapper">
+    <article>
+      <h1>Smart Home</h1>
+      <p>La domótica o smart home consiste en integrar sensores, dispositivos y sistemas de automatización en el hogar para mejorar la comodidad, la eficiencia y la seguridad. Un artículo sobre tecnología doméstica señala que los sistemas inteligentes permiten <strong>controlar la iluminación, la climatización y la seguridad desde un smartphone</strong>, ajustar el consumo eléctrico según la ocupación del hogar y recibir notificaciones cuando se detecta movimiento o se abren puertas【726670777039821†L96-L147】.</p>
+      <p>Además de la comodidad de encender las luces o regular la temperatura a distancia, la domótica contribuye a reducir la factura energética al optimizar el uso de la electricidad y evitar desperdicios. También refuerza la seguridad gracias a cámaras, sensores de movimiento y cerraduras inteligentes que pueden alertarte ante intrusiones o incidentes.</p>
+      <p>En TechScopeLab analizaremos las últimas tendencias en hogares inteligentes, revisaremos dispositivos como bombillas conectadas, termostatos, asistentes de voz y sistemas de alarma, y te mostraremos cómo crear un ecosistema domótico completo. Por el momento estamos trabajando en nuestras primeras guías.</p>
+      <h2>Artículos sobre smart home</h2>
+      {posts.length > 0 ? (
+        <ul>
+          {posts.map(post => (
+            <li><a href={post.url}>{post.frontmatter.title}</a></li>
+          ))}
+        </ul>
+      ) : (
+        <p>Aún no contamos con publicaciones sobre smart home. Estamos preparando guías y análisis que estarán disponibles pronto.</p>
+      )}
+    </article>
+    <aside class="sidebar">
+      <h3>Categorías</h3>
+      <ul>
+        <li><a href="/docking-stations/">Docking Stations</a></li>
+        <li><a href="/nas-storage/">NAS</a></li>
+        <li><a href="/mini-pc/">Mini PCs</a></li>
+        <li><a href="/smart-home/">Smart Home</a></li>
+        <li><a href="/home-office/">Home Office</a></li>
+        <li><a href="/guides/">Guías</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>
