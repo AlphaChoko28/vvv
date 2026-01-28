@@ -42,8 +42,9 @@ a:hover {
 }
 
 header {
-  background-color: var(--color-primary);
-  color: var(--color-text);
+  /* Mantener un color de cabecera constante para garantizar contraste en todos los temas */
+  background-color: #0f172a;
+  color: #f1f5f9;
   padding: 20px;
 }
 
@@ -70,7 +71,8 @@ header nav ul {
 }
 
 header nav a {
-  color: var(--color-text);
+  /* Los enlaces de la cabecera utilizan un color claro fijo para destacar sobre el fondo oscuro */
+  color: #f1f5f9;
   font-weight: 600;
   font-size: 0.9rem;
 }

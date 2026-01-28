@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
 // Obtener artículos de blog y filtrarlos por categoría docking-stations
-const posts = (await Astro.glob('../../content/blog/*.md')).filter(p => {
+const posts = (await Astro.glob('../../content/blog/*.md')).filter((p) => {
   return p.frontmatter.categories && p.frontmatter.categories.includes('docking-stations');
 });
+const firstPost = posts[0];
 ---
 <BaseLayout title="Docking Stations – Guía y comparativas | TechScopeLab" description="Descubre qué son las docking stations y cómo elegir la mejor. Guías, comparativas y recomendaciones de estaciones de acoplamiento USB‑C y Thunderbolt para trabajar y estudiar con eficiencia.">
   <div class="content-wrapper">
@@ -12,7 +12,7 @@ const posts = (await Astro.glob('../../content/blog/*.md')).filter(p => {
       <h1>Docking Stations</h1>
       <p>Las estaciones de acoplamiento permiten convertir un portátil en un centro de trabajo completo. Actúan como <strong>hubs de conectividad</strong> que amplían los puertos USB‑C o Thunderbolt de tu equipo para conectar monitores externos, ratón, teclado, periféricos e incluso tarjetas SD. Además de simplificar la maraña de cables, muchas docks proporcionan carga de alto wattaje para el portátil y otros dispositivos, lo que resulta clave en entornos de teletrabajo y movilidad.</p>
       <p>Según guías de configuración de espacios de trabajo, utilizar una estación de acoplamiento o hub fiable con capacidad de 85‑100 W facilita conectar varios monitores, periféricos y cables de red sin saturar los puertos del portátil【796494564512275†L19-L69】. Con una sola conexión se alimenta el equipo y se habilita una red de dispositivos que reduce el desorden en la mesa.</p>
-      <p>En TechScopeLab analizamos en profundidad las mejores opciones del mercado, y hemos publicado un extenso artículo titulado <a href="/blog/mejores-docking-stations-usb-c-2026.html">Mejores docking stations USB‑C 2026</a> donde comparamos distintos modelos, evaluamos sus pros y contras y te guiamos en la elección. A continuación encontrarás un listado de nuestras publicaciones relacionadas.</p>
+      <p>En TechScopeLab analizamos en profundidad las mejores opciones del mercado, y hemos publicado un extenso artículo titulado <a href={firstPost ? firstPost.url : '/'}>Mejores docking stations USB‑C 2026</a> donde comparamos distintos modelos, evaluamos sus pros y contras y te guiamos en la elección. A continuación encontrarás un listado de nuestras publicaciones relacionadas.</p>
       <h2>Artículos sobre docking stations</h2>
       {posts.length > 0 ? (
         <ul>
